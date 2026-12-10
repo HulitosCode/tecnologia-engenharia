@@ -99,7 +99,7 @@ export default function Header() {
           rel="noopener"
           className="btn btn-p hidden md:inline-flex whitespace-nowrap shrink-0"
         >
-          {t("Solicitar Orçamento")}{" "}
+          {t("Contacto")}{" "}
           <svg className="w-4 h-4">
             <use href="#i-arr" />
           </svg>
@@ -127,6 +127,15 @@ export default function Header() {
           className="md:hidden border-t bd px-5 py-3 flex flex-col gap-3 bg-card"
           aria-label="Móvel"
         >
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener"
+            className="btn btn-p w-full justify-center whitespace-nowrap min-h-[48px] text-base"
+            onClick={() => setOpen(false)}
+          >
+            {t("Solicitar Orçamento")}
+          </a>
           {NAV.map(({ id, label }) => (
             <a
               key={id}

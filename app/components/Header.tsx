@@ -97,7 +97,7 @@ export default function Header() {
           href={waHref}
           target="_blank"
           rel="noopener"
-          className="btn btn-p hidden sm:inline-flex"
+          className="btn btn-p hidden md:inline-flex whitespace-nowrap shrink-0"
         >
           {t("Solicitar Orçamento")}{" "}
           <svg className="w-4 h-4">
@@ -141,7 +141,7 @@ export default function Header() {
             href={waHref}
             target="_blank"
             rel="noopener"
-            className="btn btn-p justify-center"
+            className="btn btn-p w-full justify-center whitespace-nowrap min-h-[48px] text-base"
             onClick={() => setOpen(false)}
           >
             {t("Solicitar Orçamento")}

@@ -137,15 +137,6 @@ export default function Header() {
               {t(label)}
             </a>
           ))}
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener"
-            className="btn btn-p w-full justify-center whitespace-nowrap min-h-[48px] text-base"
-            onClick={() => setOpen(false)}
-          >
-            {t("Solicitar Orçamento")}
-          </a>
         </nav>
       )}
     </header>

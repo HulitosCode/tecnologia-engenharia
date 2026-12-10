@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ice: #f2f7fc;
+  --color-soft: #dceeff;
+  --color-sky: #87c9f2;
+  --color-tech: #087bcb;
+  --color-deep: #073b83;
+  --color-slate2: #52677b;
+  --color-ink: #263746;
+  --color-leaf: #75b879;
+  --color-card: #ffffff;
+  --color-alt: #f2f7fc;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-montserrat);
+}
+
+:root {
+  --bg: #fff;
+  --alt: #f2f7fc;
+  --card: #fff;
+  --soft: #dceeff;
+  --txt: #263746;
+  --txt2: #52677b;
+  --title: #073b83;
+  --line: #dceeff;
+  --ft: #073b83;
+  color-scheme: light;
+}
+
+html {
+  scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px));
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-montserrat), Montserrat, system-ui, sans-serif;
+  color: var(--title);
+  font-weight: 700;
+}
+
+.bg-alt {
+  background: var(--alt);
+}
+.bg-card {
+  background: var(--card);
+}
+.bg-softv {
+  background: var(--soft);
+}
+.t2 {
+  color: var(--txt2);
+}
+.bd {
+  border-color: var(--line);
+}
+.grad {
+  background: linear-gradient(90deg, #073b83, #087bcb, #10bceb);
+}
+.heroBg {
+  background: linear-gradient(135deg, #fff 0%, #dceeff 55%, #87c9f2 130%);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.7rem 1.4rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+.btn-p {
+  background: #087bcb;
+  color: #fff;
+}
+.btn-p:hover {
+  background: #073b83;
+}
+.btn-o {
+  border: 1.5px solid #087bcb;
+  color: #087bcb;
+  background: transparent;
+}
+.btn-o:hover {
+  background: #087bcb;
+  color: #fff;
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+}
+@media (min-width: 768px) {
+  .hero-img {
+    left: 42%;
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+    mask-image: linear-gradient(to right, transparent, #000 45%);
+  }
+}
+.lg-on {
+  background: #087bcb;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #087bcb;
+  outline-offset: 2px;
+}
+.navl {
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.navl.act {
+  color: #087bcb;
+  border-color: #087bcb;
+}
+input,
+textarea,
+select {
+  background: var(--card);
+  color: var(--txt);
+  border: 1px solid var(--line);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
+import Reveal from "./Reveal";
 import { useLanguage } from "./LanguageProvider";
 import { WA, ui } from "./translations";
 
@@ -69,7 +70,7 @@ export default function Contact() {
             className="object-cover"
           />
         </div>
-        <div className="relative max-w-6xl mx-auto px-5 py-14 md:py-20">
+        <div className="relative max-w-7xl mx-auto px-5 py-14 md:py-20">
           <p className="text-sm font-medium text-tech flex items-center gap-3">
             <span className="w-10 h-px bg-tech"></span>
             {t("Contactos")}
@@ -84,10 +85,11 @@ export default function Contact() {
           </p>
         </div>
       </div>
-      <div className="max-w-6xl mx-auto px-5 py-14 grid md:grid-cols-5 gap-8">
+      <div className="max-w-7xl mx-auto px-5 py-14 grid md:grid-cols-5 gap-8">
+        <Reveal className="md:col-span-3 h-full">
         <form
           id="cf"
-          className="md:col-span-3 bg-card border bd rounded-2xl p-6 space-y-4"
+          className="h-full bg-card border bd rounded-2xl p-6 space-y-4"
           noValidate
           onSubmit={onSubmit}
         >
@@ -144,7 +146,9 @@ export default function Contact() {
             {msg.text}
           </p>
         </form>
-        <aside className="md:col-span-2 bg-alt rounded-2xl p-6 space-y-5 self-start">
+        </Reveal>
+        <Reveal className="md:col-span-2 self-start" delay={120}>
+        <aside className="bg-alt rounded-2xl p-6 space-y-5">
           <h2 className="text-lg">{t("Informações de contacto")}</h2>
           <p className="flex gap-3 text-sm">
             <svg className="w-5 h-5 text-tech shrink-0">
@@ -165,6 +169,7 @@ export default function Contact() {
             {t("Maputo, Moçambique")}
           </p>
         </aside>
+        </Reveal>
       </div>
     </section>
   );

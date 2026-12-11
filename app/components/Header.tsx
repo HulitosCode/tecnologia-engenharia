@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
@@ -9,7 +9,7 @@ import { WA, ui } from "./translations";
 const NAV = [
   { id: "home", label: "Home", href: "/" },
   { id: "servicos", label: "Serviços", href: "/servicos" },
-  { id: "sobre", label: "Sobre Nós", href: "/sobre" },
+  { id: "sobre", label: "Sobre Nós", href: "/#sobre" },
   { id: "contactos", label: "Contactos", href: "/contactos" },
 ];
 
@@ -17,17 +17,33 @@ export default function Header() {
   const { lang, setLang, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const [clickedHash, setClickedHash] = useState<string | null>(null);
+  const locationHash = useSyncExternalStore(
+    (onChange) => {
+      const handler = () => {
+        setClickedHash(null);
+        onChange();
+      };
+      window.addEventListener("hashchange", handler);
+      window.addEventListener("popstate", handler);
+      return () => {
+        window.removeEventListener("hashchange", handler);
+        window.removeEventListener("popstate", handler);
+      };
+    },
+    () => window.location.hash,
+    () => "",
+  );
+  const hash = clickedHash ?? locationHash;
 
   const current =
-    pathname === "/"
-      ? "home"
-      : pathname?.startsWith("/servicos")
-        ? "servicos"
-        : pathname?.startsWith("/sobre")
-          ? "sobre"
-          : pathname?.startsWith("/contactos")
-            ? "contactos"
-            : "home";
+    pathname?.startsWith("/servicos")
+      ? "servicos"
+      : pathname === "/" && hash === "#sobre"
+        ? "sobre"
+        : pathname?.startsWith("/contactos")
+          ? "contactos"
+          : "home";
 
   const waHref = `https://wa.me/${WA}?text=${encodeURIComponent(ui[lang].wa)}`;
 
@@ -36,8 +52,13 @@ export default function Header() {
       className="sticky top-0 z-20 bg-card/95 backdrop-blur border-b bd"
       style={{ paddingTop: "env(safe-area-inset-top,0px)" }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-3 sm:gap-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="UmZero Engenharia e Tecnologia">
+      <div className="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between gap-3 sm:gap-4">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2"
+          aria-label="UmZero Engenharia e Tecnologia"
+          onClick={() => setClickedHash("")}
+        >
           <svg className="w-10 h-10">
             <use href="#logo" />
           </svg>
@@ -63,7 +84,12 @@ export default function Header() {
         </Link>
         <nav className="hidden md:flex gap-8" aria-label="Principal">
           {NAV.map(({ id, label, href }) => (
-            <Link key={id} className={`navl ${current === id ? "act" : ""}`} href={href}>
+            <Link
+              key={id}
+              className={`navl ${current === id ? "act" : ""}`}
+              href={href}
+              onClick={() => setClickedHash(id === "sobre" ? "#sobre" : "")}
+            >
               {t(label)}
             </Link>
           ))}
@@ -138,7 +164,10 @@ export default function Header() {
               key={id}
               className={`navl ${current === id ? "act" : ""}`}
               href={href}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                setClickedHash(id === "sobre" ? "#sobre" : "");
+              }}
             >
               {t(label)}
             </Link>

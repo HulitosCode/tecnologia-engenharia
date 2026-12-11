@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Reveal from "./Reveal";
 import { useLanguage } from "./LanguageProvider";
 
 const SERVICES = [
@@ -72,26 +73,17 @@ export default function Services() {
   return (
     <section id="servicos">
       <div className="heroBg relative overflow-hidden">
-        <div className="hero-img grid grid-cols-3 gap-1" aria-hidden="true">
-          {SERVICES.map((service) => (
-            <div key={service.title} className="relative h-full">
-              <Image
-                src={service.img}
-                alt=""
-                fill
-                loading="eager"
-                sizes="(max-width: 768px) 33vw, 33vw"
-                className="object-cover"
-                style={
-                  service.img === "/images/security.jpg"
-                    ? { objectPosition: "22% 40%" }
-                    : undefined
-                }
-              />
-            </div>
-          ))}
+        <div className="hero-img" aria-hidden="true">
+          <Image
+            src="/images/cam1.jpg"
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover"
+          />
         </div>
-        <div className="relative max-w-6xl mx-auto px-5 py-14 md:py-20">
+        <div className="relative max-w-7xl mx-auto px-5 py-14 md:py-20">
           <p className="text-sm font-medium text-tech flex items-center gap-3">
             <span className="w-10 h-px bg-tech"></span>
             {t("Os Nossos Serviços")}
@@ -107,11 +99,11 @@ export default function Services() {
           </p>
         </div>
       </div>
-      <div className="max-w-6xl mx-auto px-5 py-14 space-y-8">
+      <div className="max-w-7xl mx-auto px-5 py-14 space-y-8">
         {SERVICES.map((service) => (
+          <Reveal key={service.title}>
           <article
-            key={service.title}
-            className={`grid md:grid-cols-12 gap-6 ${service.cardClass} border bd rounded-2xl p-5 items-center`}
+            className={`group grid md:grid-cols-12 gap-6 ${service.cardClass} border bd rounded-2xl p-5 items-center card-hover`}
           >
             <div className="relative h-44 md:col-span-3 rounded-xl overflow-hidden" aria-hidden="true">
               <Image
@@ -119,7 +111,7 @@ export default function Services() {
                 alt=""
                 fill
                 sizes="(min-width: 768px) 25vw, 100vw"
-                className="object-cover"
+                className="zoom-img object-cover"
                 style={
                   service.img === "/images/security.jpg"
                     ? { objectPosition: "22% 40%" }
@@ -156,6 +148,7 @@ export default function Services() {
               </a>
             </div>
           </article>
+          </Reveal>
         ))}
       </div>
     </section>

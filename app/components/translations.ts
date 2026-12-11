@@ -143,4 +143,6 @@ export const dict: Record<string, string> = {
   "© 2025 UmZero. Todos os direitos reservados.":
     "© 2025 UmZero. All rights reserved.",
   "Engenharia · Tecnologia · Inovação": "Engineering · Technology · Innovation",
+  "Anterior": "Previous",
+  "Seguinte": "Next",
 };

@@ -1,9 +1,20 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 import Partners from "./Partners";
+import {
+  Carousel,
+  CarouselApi,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from "@/components/ui/carousel";
+import Reveal from "./Reveal";
+import SobrePage from "./SobrePage";
 
 const AREAS = [
   {
@@ -35,13 +46,37 @@ const WHY = [
 
 export default function Home() {
   const { t } = useLanguage();
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (!api) return;
+    const onSelect = () => setCurrent(api.selectedScrollSnap());
+    api.on("select", onSelect);
+    if (
+      paused ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return () => {
+        api.off("select", onSelect);
+      };
+    }
+    const id = setInterval(() => {
+      api.scrollNext();
+    }, 4000);
+    return () => {
+      clearInterval(id);
+      api.off("select", onSelect);
+    };
+  }, [api, paused]);
 
   return (
     <section id="home">
       <div className="heroBg relative overflow-hidden">
         <div className="hero-img" aria-hidden="true">
           <Image
-            src="/images/camera.jpg"
+            src="/images/home.png"
             alt=""
             fill
             priority
@@ -49,8 +84,8 @@ export default function Home() {
             className="object-cover"
           />
         </div>
-        <div className="relative max-w-6xl mx-auto px-5 py-10 md:py-14 grid md:grid-cols-2 gap-10 items-center">
-          <div>
+        <div className="relative max-w-7xl mx-auto px-5 py-20 md:py-30 grid md:grid-cols-2 gap-10 items-center">
+          <Reveal>
             <p className="text-sm font-medium text-tech flex items-center gap-3">
               <span className="w-10 h-px bg-tech"></span>
               {t("Soluções de Engenharia e Tecnologia")}
@@ -76,26 +111,29 @@ export default function Home() {
                 {t("Contacte-nos")}
               </Link>
             </div>
-          </div>
+          </Reveal>
           <div></div>
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-5 py-16">
-        <div className="text-center">
+      <Partners />
+
+      <div className="max-w-7xl mx-auto px-5 py-16">
+        <Reveal className="text-center">
           <p className="text-sm font-medium text-tech">{t("As Nossas Áreas de Actuação")}</p>
           <h2 className="mt-2 text-2xl md:text-3xl">{t("Soluções completas. Um só parceiro.")}</h2>
-        </div>
+        </Reveal>
         <div className="mt-10 grid lg:grid-cols-3 gap-6">
-          {AREAS.map((area) => (
-            <article key={area.title} className="bg-card border bd rounded-2xl overflow-hidden flex">
+          {AREAS.map((area, i) => (
+            <Reveal key={area.title} className="h-full" delay={i * 80}>
+            <article className="group bg-card border bd rounded-2xl overflow-hidden flex card-hover h-full">
               <div className="relative w-2/5 shrink-0 min-h-[11rem]" aria-hidden="true">
                 <Image
                   src={area.img}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 19vw, 40vw"
-                  className="object-cover"
+                  className="zoom-img object-cover"
                   style={
                     area.img === "/images/security.jpg"
                       ? { objectPosition: "22% 40%" }
@@ -108,7 +146,7 @@ export default function Home() {
                 <p className="mt-2 text-sm t2">{t(area.desc)}</p>
                 <a
                   href={area.href}
-                  className="mt-4 inline-flex gap-1 items-center text-sm font-medium text-tech"
+                  className="mt-4 inline-flex gap-1 items-center text-sm font-medium text-tech [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-1"
                 >
                   {t("Saber Mais")}{" "}
                   <svg className="w-4 h-4">
@@ -117,34 +155,82 @@ export default function Home() {
                 </a>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>
 
       <div className="bg-alt">
-        <div className="max-w-6xl mx-auto px-5 py-14 grid lg:grid-cols-5 gap-8 items-center">
-          <div className="lg:col-span-2">
+        <div className="max-w-7xl mx-auto px-5 py-14 grid lg:grid-cols-5 gap-8 items-center">
+          <Reveal className="lg:col-span-2">
             <p className="text-sm font-medium text-tech">{t("Porquê a UmZero?")}</p>
             <h2 className="mt-2 text-2xl md:text-3xl">{t("Inovação. Fiabilidade. Resultados.")}</h2>
             <p className="mt-3 t2 text-sm">
               {t("Compromisso com a qualidade e a excelência em cada projecto.")}
             </p>
-          </div>
-          <div className="lg:col-span-3 grid grid-cols-2 sm:grid-cols-4 gap-5 text-center">
-            {WHY.map((item) => (
-              <div key={item.title}>
-                <svg className="w-9 h-9 mx-auto text-tech">
-                  <use href={item.icon} />
-                </svg>
-                <h3 className="mt-2 text-sm">{t(item.title)}</h3>
-                <p className="text-xs t2 mt-1">{t(item.desc)}</p>
+          </Reveal>
+          <div className="lg:col-span-3">
+            <Carousel
+              setApi={setApi}
+              opts={{ loop: true, align: "start" }}
+              className="w-full"
+              aria-label={t("Porquê a UmZero?")}
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+              onFocus={() => setPaused(true)}
+              onBlur={() => setPaused(false)}
+            >
+              <CarouselContent>
+                {[...WHY, ...WHY].map((item, i) => (
+                  <CarouselItem
+                    key={`${item.title}-${i}`}
+                    className="basis-full sm:basis-1/2 lg:basis-1/4"
+                    aria-hidden={i >= WHY.length || undefined}
+                  >
+                    <div className="text-center min-h-[8.5rem] flex flex-col justify-center px-4">
+                      <svg className="w-9 h-9 mx-auto text-tech">
+                        <use href={item.icon} />
+                      </svg>
+                      <h3 className="mt-2 text-sm">{t(item.title)}</h3>
+                      <p className="text-xs t2 mt-1">{t(item.desc)}</p>
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="mt-6 flex items-center justify-center gap-4">
+                <CarouselPrevious
+                  aria-label={t("Anterior")}
+                  className="static translate-y-0 -translate-x-0"
+                />
+                <div className="flex items-center gap-2">
+                  {WHY.map((item, i) => (
+                    <button
+                      key={item.title}
+                      type="button"
+                      onClick={() => api?.scrollTo(i)}
+                      aria-label={String(i + 1)}
+                      aria-current={current % WHY.length === i}
+                      className={`w-2.5 h-2.5 rounded-full transition ${
+                        current % WHY.length === i ? "scale-125" : ""
+                      }`}
+                      style={{
+                        background:
+                          current % WHY.length === i ? "#087bcb" : "#dceeff",
+                      }}
+                    />
+                  ))}
+                </div>
+                <CarouselNext
+                  aria-label={t("Seguinte")}
+                  className="static translate-y-0 translate-x-0"
+                />
               </div>
-            ))}
+            </Carousel>
           </div>
         </div>
       </div>
 
-      <Partners />
+      <SobrePage />
     </section>
   );
 }

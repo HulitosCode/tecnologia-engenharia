@@ -1,26 +1,27 @@
 "use client";
 
 import Image from "next/image";
+import Reveal from "./Reveal";
 import { useLanguage } from "./LanguageProvider";
 import { WA, ui } from "./translations";
 import type { Bilingual, ServiceDetailData } from "./serviceDetails";
 
 const FILES: Record<string, string> = {
-  hsec: "security-hero.jpg",
-  hdig: "digital-hero.jpg",
-  hsol: "solar-hero.jpg",
-  smon: "security-monitor.jpg",
-  ddesk: "digital-desk.jpg",
-  shouse: "solar-house.jpg",
-  sp1: "security-project-1.jpg",
-  sp2: "security-project-2.jpg",
-  sp3: "security-project-3.jpg",
-  dp1: "digital-project-1.jpg",
-  dp2: "digital-project-2.jpg",
-  dp3: "digital-project-3.jpg",
-  lp1: "solar-project-1.jpg",
-  lp2: "solar-project-2.jpg",
-  lp3: "solar-project-3.jpg",
+  hsec: "cam2.jpg",
+  hdig: "inovacao.jpg",
+  hsol: "solar1.jpg",
+  smon: "job2.jpg",
+  ddesk: "pro.jpg",
+  shouse: "solar.jpg",
+  sp1: "job4.jpg",
+  sp2: "job5.jpg",
+  sp3: "job3.jpg",
+  dp1: "vendix.png",
+  dp2: "xofer.png",
+  dp3: "social.jpg",
+  lp1: "solar4.jpg",
+  lp2: "solar2.jpg",
+  lp3: "solar3.jpg",
 };
 
 export default function ServiceDetail({ data }: { data: ServiceDetailData }) {
@@ -43,7 +44,7 @@ export default function ServiceDetail({ data }: { data: ServiceDetailData }) {
             className="object-cover"
           />
         </div>
-        <div className="relative max-w-6xl mx-auto px-5 py-16 md:py-24">
+        <div className="relative max-w-7xl mx-auto px-5 py-16 md:py-24">
           <p
             className="text-sm font-medium flex items-center gap-3"
             style={{ color: "#087BCB" }}
@@ -68,39 +69,44 @@ export default function ServiceDetail({ data }: { data: ServiceDetailData }) {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-5 pt-14">
-        <div className="text-center">
+      <div className="max-w-7xl mx-auto px-5 pt-14">
+        <Reveal className="text-center">
           <p className="text-xs font-semibold tracking-wide text-tech uppercase">{tx(data.se)}</p>
           <h2 className="mt-2 text-2xl md:text-3xl">{tx(data.sh)}</h2>
           <p className="mt-2 text-sm t2">{tx(data.ss)}</p>
-        </div>
+        </Reveal>
         <div
           className={`mt-8 grid sm:grid-cols-2 ${
             data.cards.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"
           } gap-4`}
         >
-          {data.cards.map(([icon, title, desc]) => (
-            <div key={title.pt} className="bg-alt border bd rounded-xl p-5 text-center">
-              <svg className="w-10 h-10 mx-auto" style={{ color: data.acc }}>
-                <use href={`#i-${icon}`} />
-              </svg>
-              <h3 className="mt-3 text-sm">{tx(title)}</h3>
-              <p className="mt-2 text-xs t2">{tx(desc)}</p>
-            </div>
+          {data.cards.map(([icon, title, desc], i) => (
+            <Reveal key={title.pt} className="h-full" delay={(i % 4) * 60}>
+              <div className="bg-alt border bd rounded-xl p-5 text-center card-hover h-full">
+                <svg className="w-10 h-10 mx-auto" style={{ color: data.acc }}>
+                  <use href={`#i-${icon}`} />
+                </svg>
+                <h3 className="mt-3 text-sm">{tx(title)}</h3>
+                <p className="mt-2 text-xs t2">{tx(desc)}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-5 py-14 grid md:grid-cols-2 gap-8 items-center">
-        <div className="relative h-64 md:h-80 rounded-2xl overflow-hidden" aria-hidden="true">
-          <Image
-            src={`/images/${FILES[data.wi]}`}
-            alt=""
-            fill
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
+      <div className="max-w-7xl mx-auto px-5 py-14 grid md:grid-cols-2 gap-8 items-center">
+        <Reveal className="group">
+          <div className="relative h-64 md:h-80 rounded-2xl overflow-hidden" aria-hidden="true">
+            <Image
+              src={`/images/${FILES[data.wi]}`}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="zoom-img object-cover"
+            />
+          </div>
+        </Reveal>
+        <Reveal delay={120}>
         <div>
           <p className="text-xs font-semibold tracking-wide text-tech uppercase">{tx(data.we)}</p>
           <h2 className="mt-2 text-2xl md:text-3xl">{tx(data.wh)}</h2>
@@ -121,34 +127,40 @@ export default function ServiceDetail({ data }: { data: ServiceDetailData }) {
             ))}
           </ul>
         </div>
+        </Reveal>
       </div>
 
-      <div className="max-w-6xl mx-auto px-5 pb-14">
-        <p className="text-xs font-semibold tracking-wide text-tech uppercase">{tx(data.pe)}</p>
-        <h2 className="mt-2 text-2xl md:text-3xl">{tx(data.ph)}</h2>
-        <p className="mt-1 text-sm t2">{tx(data.ps)}</p>
+      <div className="max-w-7xl mx-auto px-5 pb-14">
+        <Reveal>
+          <p className="text-xs font-semibold tracking-wide text-tech uppercase">{tx(data.pe)}</p>
+          <h2 className="mt-2 text-2xl md:text-3xl">{tx(data.ph)}</h2>
+          <p className="mt-1 text-sm t2">{tx(data.ps)}</p>
+        </Reveal>
         <div className="mt-6 grid md:grid-cols-3 gap-5">
-          {data.pr.map(([img, title, desc]) => (
-            <article key={title.pt} className="bg-card border bd rounded-xl overflow-hidden">
-              <div className="relative h-36" aria-hidden="true">
-                <Image
-                  src={`/images/${FILES[img]}`}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="p-4">
-                <h3 className="text-sm">{tx(title)}</h3>
-                <p className="text-xs t2 mt-1">{tx(desc)}</p>
-              </div>
-            </article>
+          {data.pr.map(([img, title, desc], i) => (
+            <Reveal key={title.pt} className="h-full" delay={i * 80}>
+              <article className="group bg-card border bd rounded-xl overflow-hidden card-hover h-full">
+                <div className="relative h-36" aria-hidden="true">
+                  <Image
+                    src={`/images/${FILES[img]}`}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="zoom-img object-cover"
+                  />
+                </div>
+                <div className="p-4">
+                  <h3 className="text-sm">{tx(title)}</h3>
+                  <p className="text-xs t2 mt-1">{tx(desc)}</p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-5 pb-16">
+      <div className="max-w-7xl mx-auto px-5 pb-16">
+        <Reveal>
         <div className="relative overflow-hidden rounded-2xl p-7 md:p-9 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="absolute inset-0" aria-hidden="true">
             <Image src={heroImg} alt="" fill sizes="100vw" className="object-cover" />
@@ -182,6 +194,7 @@ export default function ServiceDetail({ data }: { data: ServiceDetailData }) {
             </svg>
           </a>
         </div>
+        </Reveal>
       </div>
     </section>
   );

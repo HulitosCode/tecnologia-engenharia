@@ -2,14 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "./Reveal";
 import { useLanguage } from "./LanguageProvider";
 
 export default function Cta() {
   const { t } = useLanguage();
 
   return (
-    <div className="max-w-6xl mx-auto px-5 pb-16" id="cta">
+    <Reveal className="max-w-7xl mx-auto px-5 pb-16">
       <div
+        id="cta"
         className="relative overflow-hidden rounded-2xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-5"
         style={{ background: "#DCEEFF" }}
       >
@@ -51,6 +53,6 @@ export default function Cta() {
           </svg>
         </Link>
       </div>
-    </div>
+    </Reveal>
   );
 }

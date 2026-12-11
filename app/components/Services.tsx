@@ -71,8 +71,27 @@ export default function Services() {
 
   return (
     <section id="servicos">
-      <div className="heroBg">
-        <div className="max-w-6xl mx-auto px-5 py-14 md:py-20">
+      <div className="heroBg relative overflow-hidden">
+        <div className="hero-img grid grid-cols-3 gap-1" aria-hidden="true">
+          {SERVICES.map((service) => (
+            <div key={service.title} className="relative h-full">
+              <Image
+                src={service.img}
+                alt=""
+                fill
+                loading="eager"
+                sizes="(max-width: 768px) 33vw, 33vw"
+                className="object-cover"
+                style={
+                  service.img === "/images/security.jpg"
+                    ? { objectPosition: "22% 40%" }
+                    : undefined
+                }
+              />
+            </div>
+          ))}
+        </div>
+        <div className="relative max-w-6xl mx-auto px-5 py-14 md:py-20">
           <p className="text-sm font-medium text-tech flex items-center gap-3">
             <span className="w-10 h-px bg-tech"></span>
             {t("Os Nossos Serviços")}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import { useLanguage } from "./LanguageProvider";
 import { WA, ui } from "./translations";
 
@@ -57,8 +58,18 @@ export default function Contact() {
 
   return (
     <section id="contactos">
-      <div className="heroBg">
-        <div className="max-w-6xl mx-auto px-5 py-14 md:py-20">
+      <div className="heroBg relative overflow-hidden">
+        <div className="hero-img" aria-hidden="true">
+          <Image
+            src="/images/solar-hero.jpg"
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="relative max-w-6xl mx-auto px-5 py-14 md:py-20">
           <p className="text-sm font-medium text-tech flex items-center gap-3">
             <span className="w-10 h-px bg-tech"></span>
             {t("Contactos")}

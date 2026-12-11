@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLanguage } from "./LanguageProvider";
 
 const MISSION_VISION = [
@@ -45,8 +46,18 @@ export default function AboutUs() {
 
   return (
     <section id="sobre">
-      <div className="heroBg">
-        <div className="max-w-6xl mx-auto px-5 py-14 md:py-20">
+      <div className="heroBg relative overflow-hidden">
+        <div className="hero-img" aria-hidden="true">
+          <Image
+            src="/images/camera.jpg"
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="relative max-w-6xl mx-auto px-5 py-14 md:py-20">
           <p className="text-sm font-medium text-tech flex items-center gap-3">
             <span className="w-10 h-px bg-tech"></span>
             {t("Sobre Nós")}

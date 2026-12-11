@@ -133,6 +133,13 @@ export const dict: Record<string, string> = {
   "Soluções integradas de engenharia e tecnologia para um futuro mais conectado.":
     "Delivering integrated engineering and technology solutions for a more connected future.",
   "Links Rápidos": "Quick Links",
+  "Parceiros": "Partners",
+  "Os Nossos Parceiros": "Our Partners",
+  "Colaboramos com organizações que partilham o nosso compromisso com a qualidade.":
+    "We work with organisations that share our commitment to quality.",
+  "Engenharia, aquisição e construção (EPC) e gestão de activos.":
+    "Engineering, procurement and construction (EPC) and asset management.",
+  "Visitas guiadas e turismo em Maputo.": "Guided tours and tourism in Maputo.",
   "© 2025 UmZero. Todos os direitos reservados.":
     "© 2025 UmZero. All rights reserved.",
   "Engenharia · Tecnologia · Inovação": "Engineering · Technology · Innovation",

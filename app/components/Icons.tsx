@@ -48,6 +48,24 @@ export default function Icons() {
         <path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z" />
         <circle cx="12" cy="10" r="2.5" />
       </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 20h18M6 16v-4M11 16V9M16 16v-7M5 8l5-4 4 3 5-4" />
+      </symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3l9-9a4 4 0 00-2-2z" />
+      </symbol>
+      <symbol id="i-head" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v5H4zM17 14h3v5h-3zM17 19c0 1.5-2 2-5 2" />
+      </symbol>
+      <symbol id="i-fence" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 20V6M9 20V6M14 20V6M19 20V6M2 10h20M2 16h20" />
+      </symbol>
+      <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 8l9-3 3 5-9 3zM15 10l5 2M9 15l1 5" />
+      </symbol>
       <symbol id="logo" viewBox="0 0 48 48">
         <g fill="none" stroke="url(#g)" strokeWidth="2" strokeLinecap="round">
           <circle cx="24" cy="24" r="12" />

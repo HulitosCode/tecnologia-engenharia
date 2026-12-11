@@ -1,36 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 import { WA, ui } from "./translations";
 
 const NAV = [
-  { id: "home", label: "Home" },
-  { id: "servicos", label: "Serviços" },
-  { id: "sobre", label: "Sobre Nós" },
-  { id: "contactos", label: "Contactos" },
+  { id: "home", label: "Home", href: "/" },
+  { id: "servicos", label: "Serviços", href: "/servicos" },
+  { id: "sobre", label: "Sobre Nós", href: "/sobre" },
+  { id: "contactos", label: "Contactos", href: "/contactos" },
 ];
 
 export default function Header() {
   const { lang, setLang, t } = useLanguage();
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("home");
+  const pathname = usePathname();
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
-    );
-    NAV.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
+  const current =
+    pathname === "/"
+      ? "home"
+      : pathname?.startsWith("/servicos")
+        ? "servicos"
+        : pathname?.startsWith("/sobre")
+          ? "sobre"
+          : pathname?.startsWith("/contactos")
+            ? "contactos"
+            : "home";
 
   const waHref = `https://wa.me/${WA}?text=${encodeURIComponent(ui[lang].wa)}`;
 
@@ -39,8 +36,8 @@ export default function Header() {
       className="sticky top-0 z-20 bg-card/95 backdrop-blur border-b bd"
       style={{ paddingTop: "env(safe-area-inset-top,0px)" }}
     >
-      <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
-        <a href="#home" className="flex items-center gap-2" aria-label="UmZero Engenharia e Tecnologia">
+      <div className="max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-3 sm:gap-4">
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="UmZero Engenharia e Tecnologia">
           <svg className="w-10 h-10">
             <use href="#logo" />
           </svg>
@@ -57,22 +54,22 @@ export default function Header() {
               UmZero
             </span>
             <span
-              className="block text-[9px] font-display font-semibold tracking-wide text-deep"
+              className="hidden min-[360px]:block text-[9px] font-display font-semibold tracking-wide text-deep"
               style={{ color: "var(--title)" }}
             >
               {t("ENGENHARIA E TECNOLOGIA")}
             </span>
           </span>
-        </a>
+        </Link>
         <nav className="hidden md:flex gap-8" aria-label="Principal">
-          {NAV.map(({ id, label }) => (
-            <a key={id} className={`navl ${active === id ? "act" : ""}`} href={`#${id}`}>
+          {NAV.map(({ id, label, href }) => (
+            <Link key={id} className={`navl ${current === id ? "act" : ""}`} href={href}>
               {t(label)}
-            </a>
+            </Link>
           ))}
         </nav>
         <div
-          className="flex text-xs font-medium border bd rounded-full overflow-hidden"
+          className="flex shrink-0 text-xs font-medium border bd rounded-full overflow-hidden"
           role="group"
           aria-label="Idioma / Language"
         >
@@ -105,7 +102,7 @@ export default function Header() {
           </svg>
         </a>
         <button
-          className="md:hidden p-2"
+          className="md:hidden p-2 min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
           aria-label="Abrir menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -136,15 +133,15 @@ export default function Header() {
           >
             {t("Solicitar Orçamento")}
           </a>
-          {NAV.map(({ id, label }) => (
-            <a
+          {NAV.map(({ id, label, href }) => (
+            <Link
               key={id}
-              className={`navl ${active === id ? "act" : ""}`}
-              href={`#${id}`}
+              className={`navl ${current === id ? "act" : ""}`}
+              href={href}
               onClick={() => setOpen(false)}
             >
               {t(label)}
-            </a>
+            </Link>
           ))}
         </nav>
       )}

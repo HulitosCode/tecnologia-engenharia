@@ -1,22 +1,26 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
-import Projects from "./Projects";
+import Partners from "./Partners";
 
 const AREAS = [
   {
     img: "/images/web.jpg",
+    href: "/servicos/digital",
     title: "Soluções Digitais",
     desc: "Websites, identidade visual e marketing digital.",
   },
   {
     img: "/images/security.jpg",
+    href: "/servicos/seguranca",
     title: "Sistemas de Segurança Electrónica",
     desc: "CCTV, controlo de acesso, portões automáticos e mais.",
   },
   {
     img: "/images/solar.jpg",
+    href: "/servicos/solar",
     title: "Sistemas de Energia Solar",
     desc: "Instalação, manutenção e suporte técnico.",
   },
@@ -37,20 +41,21 @@ export default function Home() {
       <div className="heroBg relative overflow-hidden">
         <div className="hero-img" aria-hidden="true">
           <Image
-            src="/images/building.jpg"
+            src="/images/camera.jpg"
             alt=""
             fill
-            sizes="(min-width: 768px) 58vw, 100vw"
+            priority
+            sizes="100vw"
             className="object-cover"
           />
         </div>
-        <div className="relative max-w-6xl mx-auto px-5 py-20 md:py-32 grid md:grid-cols-2 gap-10 items-center">
+        <div className="relative max-w-6xl mx-auto px-5 py-10 md:py-14 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <p className="text-sm font-medium text-tech flex items-center gap-3">
               <span className="w-10 h-px bg-tech"></span>
               {t("Soluções de Engenharia e Tecnologia")}
             </p>
-            <h1 className="mt-5 text-4xl md:text-5xl leading-tight">
+            <h1 className="mt-5 text-3xl md:text-4xl leading-tight">
               {t("Engenharia que transforma.")}
               <br />
               <span className="text-tech">{t("Tecnologia que conecta.")}</span>
@@ -61,15 +66,15 @@ export default function Home() {
               )}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#servicos" className="btn btn-p">
+              <Link href="/servicos" className="btn btn-p">
                 {t("Conheça os Serviços")}{" "}
                 <svg className="w-4 h-4">
                   <use href="#i-arr" />
                 </svg>
-              </a>
-              <a href="#contactos" className="btn btn-o">
+              </Link>
+              <Link href="/contactos" className="btn btn-o">
                 {t("Contacte-nos")}
-              </a>
+              </Link>
             </div>
           </div>
           <div></div>
@@ -81,15 +86,15 @@ export default function Home() {
           <p className="text-sm font-medium text-tech">{t("As Nossas Áreas de Actuação")}</p>
           <h2 className="mt-2 text-2xl md:text-3xl">{t("Soluções completas. Um só parceiro.")}</h2>
         </div>
-        <div className="mt-10 grid md:grid-cols-3 gap-6">
+        <div className="mt-10 grid lg:grid-cols-3 gap-6">
           {AREAS.map((area) => (
-            <article key={area.title} className="bg-card border bd rounded-2xl overflow-hidden">
-              <div className="relative h-36" aria-hidden="true">
+            <article key={area.title} className="bg-card border bd rounded-2xl overflow-hidden flex">
+              <div className="relative w-2/5 shrink-0 min-h-[11rem]" aria-hidden="true">
                 <Image
                   src={area.img}
                   alt=""
                   fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
+                  sizes="(min-width: 1024px) 19vw, 40vw"
                   className="object-cover"
                   style={
                     area.img === "/images/security.jpg"
@@ -98,11 +103,11 @@ export default function Home() {
                   }
                 />
               </div>
-              <div className="p-6">
+              <div className="p-5 flex flex-col justify-center">
                 <h3 className="text-lg">{t(area.title)}</h3>
                 <p className="mt-2 text-sm t2">{t(area.desc)}</p>
                 <a
-                  href="#servicos"
+                  href={area.href}
                   className="mt-4 inline-flex gap-1 items-center text-sm font-medium text-tech"
                 >
                   {t("Saber Mais")}{" "}
@@ -139,7 +144,7 @@ export default function Home() {
         </div>
       </div>
 
-      <Projects />
+      <Partners />
     </section>
   );
 }

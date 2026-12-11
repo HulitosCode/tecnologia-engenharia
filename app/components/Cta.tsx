@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 
 export default function Cta() {
@@ -14,7 +15,7 @@ export default function Cta() {
       >
         <div className="absolute inset-0" aria-hidden="true">
           <Image
-            src="/images/building.jpg"
+            src="/images/camera.jpg"
             alt=""
             fill
             sizes="100vw"
@@ -25,7 +26,7 @@ export default function Cta() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(100deg,rgba(255,255,255,.96) 0%,rgba(220,238,255,.88) 45%,rgba(135,201,242,.45) 100%)",
+              "linear-gradient(100deg,rgba(255,255,255,.9) 0%,rgba(220,238,255,.88) 45%,rgba(135,201,242,.45) 100%)",
           }}
           aria-hidden="true"
         ></div>
@@ -39,8 +40,8 @@ export default function Cta() {
             )}
           </p>
         </div>
-        <a
-          href="#contactos"
+        <Link
+          href="/contactos"
           className="btn bg-white shrink-0 justify-center relative"
           style={{ color: "#073B83" }}
         >
@@ -48,7 +49,7 @@ export default function Cta() {
           <svg className="w-4 h-4">
             <use href="#i-arr" />
           </svg>
-        </a>
+        </Link>
       </div>
     </div>
   );

@@ -3,16 +3,16 @@
 import { useLanguage } from "./LanguageProvider";
 
 const QUICK_LINKS = [
-  { href: "#home", label: "Home" },
-  { href: "#servicos", label: "Serviços" },
-  { href: "#sobre", label: "Sobre Nós" },
-  { href: "#contactos", label: "Contactos" },
+  { href: "/", label: "Home" },
+  { href: "/servicos", label: "Serviços" },
+  { href: "/sobre", label: "Sobre Nós" },
+  { href: "/contactos", label: "Contactos" },
 ];
 
 const SERVICES = [
-  "Soluções Digitais",
-  "Sistemas de Segurança Electrónica",
-  "Sistemas de Energia Solar",
+  { href: "/servicos/digital", label: "Soluções Digitais" },
+  { href: "/servicos/seguranca", label: "Sistemas de Segurança Electrónica" },
+  { href: "/servicos/solar", label: "Sistemas de Energia Solar" },
 ];
 
 export default function Footer() {
@@ -54,7 +54,9 @@ export default function Footer() {
           <h3 className="text-white text-base">{t("Os Nossos Serviços")}</h3>
           <ul className="mt-3 space-y-2 text-white/80">
             {SERVICES.map((service) => (
-              <li key={service}>{t(service)}</li>
+              <li key={service.href}>
+                <a href={service.href}>{t(service.label)}</a>
+              </li>
             ))}
           </ul>
         </div>

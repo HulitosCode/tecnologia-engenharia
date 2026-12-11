@@ -6,6 +6,7 @@ import { useLanguage } from "./LanguageProvider";
 const SERVICES = [
   {
     img: "/images/web.jpg",
+    href: "/servicos/digital",
     icon: "#i-web",
     iconClass: "w-8 h-8 text-tech",
     title: "Soluções Digitais",
@@ -25,6 +26,7 @@ const SERVICES = [
   },
   {
     img: "/images/security.jpg",
+    href: "/servicos/seguranca",
     icon: "#i-shield",
     iconClass: "w-8 h-8 text-deep",
     title: "Sistemas de Segurança Electrónica",
@@ -44,6 +46,7 @@ const SERVICES = [
   },
   {
     img: "/images/solar.jpg",
+    href: "/servicos/solar",
     icon: "#i-sun",
     iconClass: "w-8 h-8 text-tech",
     title: "Sistemas de Energia Solar",
@@ -126,7 +129,7 @@ export default function Services() {
               <p className={service.quoteClass} style={service.quoteStyle}>
                 {t(service.quote)}
               </p>
-              <a href="#contactos" className="btn btn-p mt-4" style={service.btnStyle}>
+              <a href={service.href} className="btn btn-p mt-4" style={service.btnStyle}>
                 {t("Saber Mais")}{" "}
                 <svg className="w-4 h-4">
                   <use href="#i-arr" />

@@ -102,14 +102,28 @@ h4 {
 .hero-img {
   position: absolute;
   inset: 0;
-  opacity: 0.2;
+}
+.hero-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.68);
 }
 @media (min-width: 768px) {
-  .hero-img {
-    left: 42%;
-    opacity: 1;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
-    mask-image: linear-gradient(to right, transparent, #000 45%);
+  .hero-img::after {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.58) 38%,
+      rgba(255, 255, 255, 0.1) 72%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+}
+@media (max-width: 767.98px) {
+  .navl {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
   }
 }
 .lg-on {

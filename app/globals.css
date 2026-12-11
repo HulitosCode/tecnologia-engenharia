@@ -72,31 +72,33 @@ h4 {
 .heroBg {
   background: linear-gradient(135deg, #fff 0%, #dceeff 55%, #87c9f2 130%);
 }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  padding: 0.7rem 1.4rem;
-  font-weight: 500;
-  font-size: 0.9rem;
-  transition: 0.2s;
-}
-.btn-p {
-  background: #087bcb;
-  color: #fff;
-}
-.btn-p:hover {
-  background: #073b83;
-}
-.btn-o {
-  border: 1.5px solid #087bcb;
-  color: #087bcb;
-  background: transparent;
-}
-.btn-o:hover {
-  background: #087bcb;
-  color: #fff;
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.7rem 1.4rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: 0.2s;
+  }
+  .btn-p {
+    background: #087bcb;
+    color: #fff;
+  }
+  .btn-p:hover {
+    background: #073b83;
+  }
+  .btn-o {
+    border: 1.5px solid #087bcb;
+    color: #087bcb;
+    background: transparent;
+  }
+  .btn-o:hover {
+    background: #087bcb;
+    color: #fff;
+  }
 }
 
 .hero-img {

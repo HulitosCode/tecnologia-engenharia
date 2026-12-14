@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Reveal from "./Reveal";
+import Projects from "./Projects";
 import { useLanguage } from "./LanguageProvider";
 
 export const MISSION_VISION = [
@@ -102,6 +103,7 @@ export default function AboutUs() {
           </div>
         </div>
       </div>
+      <Projects />
     </section>
   );
 }

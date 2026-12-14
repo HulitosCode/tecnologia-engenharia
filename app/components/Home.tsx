@@ -15,7 +15,6 @@ import {
 } from "@/components/ui/carousel";
 import Reveal from "./Reveal";
 import SobrePage from "./SobrePage";
-import Projects from "./Projects";
 
 const AREAS = [
   {
@@ -232,8 +231,6 @@ export default function Home() {
       </div>
 
       <Partners />
-
-      <Projects />
 
       <SobrePage />
     </section>

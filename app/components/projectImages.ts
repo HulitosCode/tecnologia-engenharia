@@ -1,4 +1,4 @@
-/** Mapa de chaves de imagem (serviceDetails) para ficheiros em public/images. Partilhado entre ServiceDetail e Projects. */
+/** Mapa de chaves de imagem (serviceDetails) para ficheiros em public/images. Usado por ServiceDetail. */
 export const PROJECT_FILES: Record<string, string> = {
   hsec: "cam3.jpg",
   hdig: "inova.jpg",

@@ -34,6 +34,23 @@ export default function Partners() {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  const partnerCard = (
+    partner: (typeof PARTNERS)[number],
+    imgClassName: string,
+  ) => (
+    <div className="group bg-card border bd rounded-2xl p-5 card-hover h-full min-h-28 flex items-center justify-center">
+      <Image
+        src={partner.img}
+        alt={partner.alt}
+        width={partner.width}
+        height={partner.height}
+        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 35vw, 60vw"
+        className={imgClassName}
+        style={{ mixBlendMode: "multiply" }}
+      />
+    </div>
+  );
+
   useEffect(() => {
     if (!api) return;
     const onSelect = () => setCurrent(api.selectedScrollSnap());
@@ -64,7 +81,8 @@ export default function Partners() {
           {t("Colaboramos com organizações que partilham o nosso compromisso com a qualidade.")}
         </p>
       </Reveal>
-      <div className="mt-10 max-w-2xl mx-auto">
+      {/* Mobile: carrossel, 1 parceiro por ecrã */}
+      <div className="mt-10 max-w-2xl mx-auto sm:hidden">
         <Carousel
           setApi={setApi}
           opts={{ loop: true, align: "start" }}
@@ -72,27 +90,19 @@ export default function Partners() {
           aria-label={t("Os Nossos Parceiros")}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
+          onPointerDown={() => setPaused(true)}
+          onPointerUp={() => setPaused(false)}
+          onPointerCancel={() => setPaused(false)}
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
         >
           <CarouselContent>
-            {[...PARTNERS, ...PARTNERS].map((partner, i) => (
-              <CarouselItem
-                key={`${partner.alt}-${i}`}
-                className="basis-full sm:basis-1/2"
-                aria-hidden={i >= PARTNERS.length || undefined}
-              >
-                <div className="group bg-card border bd rounded-2xl p-5 card-hover h-full min-h-28 flex items-center justify-center">
-                  <Image
-                    src={partner.img}
-                    alt={partner.alt}
-                    width={partner.width}
-                    height={partner.height}
-                    sizes="(min-width: 640px) 20vw, 60vw"
-                    className="zoom-img h-16 w-auto max-w-full mx-auto object-contain"
-                    style={{ mixBlendMode: "multiply" }}
-                  />
-                </div>
+            {PARTNERS.map((partner) => (
+              <CarouselItem key={partner.alt} className="basis-full">
+                {partnerCard(
+                  partner,
+                  "zoom-img h-16 w-auto max-w-full mx-auto object-contain",
+                )}
               </CarouselItem>
             ))}
           </CarouselContent>
@@ -108,13 +118,12 @@ export default function Partners() {
                   type="button"
                   onClick={() => api?.scrollTo(i)}
                   aria-label={String(i + 1)}
-                  aria-current={current % PARTNERS.length === i}
+                  aria-current={current === i}
                   className={`w-2.5 h-2.5 rounded-full transition ${
-                    current % PARTNERS.length === i ? "scale-125" : ""
+                    current === i ? "scale-125" : ""
                   }`}
                   style={{
-                    background:
-                      current % PARTNERS.length === i ? "#087bcb" : "#dceeff",
+                    background: current === i ? "#087bcb" : "#dceeff",
                   }}
                 />
               ))}
@@ -125,6 +134,18 @@ export default function Partners() {
             />
           </div>
         </Carousel>
+      </div>
+
+      {/* Tablet/desktop: grelha estática, os dois parceiros visíveis */}
+      <div className="mt-10 hidden sm:grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        {PARTNERS.map((partner) => (
+          <div key={partner.alt}>
+            {partnerCard(
+              partner,
+              "zoom-img h-16 md:h-20 w-auto max-w-full mx-auto object-contain",
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );

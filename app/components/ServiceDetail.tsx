@@ -5,24 +5,7 @@ import Reveal from "./Reveal";
 import { useLanguage } from "./LanguageProvider";
 import { WA, ui } from "./translations";
 import type { Bilingual, ServiceDetailData } from "./serviceDetails";
-
-const FILES: Record<string, string> = {
-  hsec: "cam2.jpg",
-  hdig: "inovacao.jpg",
-  hsol: "solar1.jpg",
-  smon: "job2.jpg",
-  ddesk: "pro.jpg",
-  shouse: "solar.jpg",
-  sp1: "job4.jpg",
-  sp2: "job5.jpg",
-  sp3: "job3.jpg",
-  dp1: "vendix.png",
-  dp2: "xofer.png",
-  dp3: "social.jpg",
-  lp1: "solar4.jpg",
-  lp2: "solar2.jpg",
-  lp3: "solar3.jpg",
-};
+import { PROJECT_FILES as FILES } from "./projectImages";
 
 export default function ServiceDetail({ data }: { data: ServiceDetailData }) {
   const { lang, t } = useLanguage();
@@ -147,6 +130,9 @@ export default function ServiceDetail({ data }: { data: ServiceDetailData }) {
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="zoom-img object-cover"
+                    style={
+                      img === "lp2" ? { objectPosition: "50% 30%" } : undefined
+                    }
                   />
                 </div>
                 <div className="p-4">

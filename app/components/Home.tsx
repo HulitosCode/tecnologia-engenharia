@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/carousel";
 import Reveal from "./Reveal";
 import SobrePage from "./SobrePage";
+import Projects from "./Projects";
 
 const AREAS = [
   {
@@ -116,8 +117,6 @@ export default function Home() {
         </div>
       </div>
 
-      <Partners />
-
       <div className="max-w-7xl mx-auto px-5 py-16">
         <Reveal className="text-center">
           <p className="text-sm font-medium text-tech">{t("As Nossas Áreas de Actuação")}</p>
@@ -169,7 +168,7 @@ export default function Home() {
               {t("Compromisso com a qualidade e a excelência em cada projecto.")}
             </p>
           </Reveal>
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 min-w-0">
             <Carousel
               setApi={setApi}
               opts={{ loop: true, align: "start" }}
@@ -177,17 +176,19 @@ export default function Home() {
               aria-label={t("Porquê a UmZero?")}
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
+              onPointerDown={() => setPaused(true)}
+              onPointerUp={() => setPaused(false)}
+              onPointerCancel={() => setPaused(false)}
               onFocus={() => setPaused(true)}
               onBlur={() => setPaused(false)}
             >
               <CarouselContent>
-                {[...WHY, ...WHY].map((item, i) => (
+                {WHY.map((item) => (
                   <CarouselItem
-                    key={`${item.title}-${i}`}
+                    key={item.title}
                     className="basis-full sm:basis-1/2 lg:basis-1/4"
-                    aria-hidden={i >= WHY.length || undefined}
                   >
-                    <div className="text-center min-h-[8.5rem] flex flex-col justify-center px-4">
+                    <div className="text-center h-full flex flex-col justify-center px-4 py-2 sm:min-h-[8.5rem]">
                       <svg className="w-9 h-9 mx-auto text-tech">
                         <use href={item.icon} />
                       </svg>
@@ -209,13 +210,13 @@ export default function Home() {
                       type="button"
                       onClick={() => api?.scrollTo(i)}
                       aria-label={String(i + 1)}
-                      aria-current={current % WHY.length === i}
+                      aria-current={current === i}
                       className={`w-2.5 h-2.5 rounded-full transition ${
-                        current % WHY.length === i ? "scale-125" : ""
+                        current === i ? "scale-125" : ""
                       }`}
                       style={{
                         background:
-                          current % WHY.length === i ? "#087bcb" : "#dceeff",
+                          current === i ? "#087bcb" : "#dceeff",
                       }}
                     />
                   ))}
@@ -229,6 +230,10 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      <Partners />
+
+      <Projects />
 
       <SobrePage />
     </section>

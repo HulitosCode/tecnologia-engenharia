@@ -75,7 +75,7 @@ export default function Services() {
       <div className="heroBg relative overflow-hidden">
         <div className="hero-img" aria-hidden="true">
           <Image
-            src="/images/cam1.jpg"
+            src="/images/camara1.jpg"
             alt=""
             fill
             preload

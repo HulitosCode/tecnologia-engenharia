@@ -50,7 +50,7 @@ export default function AboutUs() {
       <div className="heroBg relative overflow-hidden">
         <div className="hero-img" aria-hidden="true">
           <Image
-            src="/images/cam1.jpg"
+            src="/images/cam3.jpg"
             alt=""
             fill
             preload

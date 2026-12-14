@@ -20,11 +20,12 @@ export const ui: Record<
   },
 };
 
-/** Dicionário PT -> EN extraído do objecto `D` do HTML original. */
+/** Dicionário PT -> EN. As chaves são o texto português exacto. */
 export const dict: Record<string, string> = {
   "Serviços": "Services",
   "Sobre Nós": "About Us",
   "Contactos": "Contact",
+  "Contacto": "Contact",
   "Solicitar Orçamento": "Get a Quote",
   "ENGENHARIA E TECNOLOGIA": "ENGINEERING & TECHNOLOGY",
   "Soluções de Engenharia e Tecnologia": "Engineering & Technology Solutions",
@@ -140,9 +141,7 @@ export const dict: Record<string, string> = {
   "Engenharia, aquisição e construção (EPC) e gestão de activos.":
     "Engineering, procurement and construction (EPC) and asset management.",
   "Visitas guiadas e turismo em Maputo.": "Guided tours and tourism in Maputo.",
-  "© 2025 UmZero. Todos os direitos reservados.":
-    "© 2025 UmZero. All rights reserved.",
+  "© 2026 UmZero. Todos os direitos reservados.":
+    "© 2026 UmZero. All rights reserved.",
   "Engenharia · Tecnologia · Inovação": "Engineering · Technology · Innovation",
-  "Anterior": "Previous",
-  "Seguinte": "Next",
 };

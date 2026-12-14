@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Services from "../components/Services";
+import Services from "@/components/services/Services";
 
 export const metadata: Metadata = {
   title: "Os Nossos Serviços | UmZero",

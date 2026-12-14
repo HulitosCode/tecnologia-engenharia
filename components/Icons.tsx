@@ -1,3 +1,21 @@
+import type { CSSProperties } from "react";
+
+export function Icon({
+  id,
+  className,
+  style,
+}: {
+  id: string;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <svg className={className} style={style} aria-hidden="true">
+      <use href={`#${id}`} />
+    </svg>
+  );
+}
+
 export default function Icons() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">

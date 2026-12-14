@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import Reveal from "./Reveal";
-import { useLanguage } from "./LanguageProvider";
+import { Icon } from "../Icons";
+import { useLanguage } from "../LanguageProvider";
 
 export default function Cta() {
   const { t } = useLanguage();
 
   return (
-    <Reveal className="max-w-7xl mx-auto px-5 pb-16">
+    <div className="max-w-7xl mx-auto px-5 pb-16">
       <div
         id="cta"
         className="relative overflow-hidden rounded-2xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-5"
@@ -47,12 +47,9 @@ export default function Cta() {
           className="btn bg-white shrink-0 justify-center relative"
           style={{ color: "#073B83" }}
         >
-          {t("Contacte-nos")}{" "}
-          <svg className="w-4 h-4">
-            <use href="#i-arr" />
-          </svg>
+          {t("Contacte-nos")} <Icon id="i-arr" className="w-4 h-4" />
         </Link>
       </div>
-    </Reveal>
+    </div>
   );
 }

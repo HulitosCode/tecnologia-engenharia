@@ -1,26 +1,23 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Image from "next/image";
-import Reveal from "./Reveal";
+import { CONTACT_AREAS } from "@/content/site";
+import { WA, ui } from "@/content/translations";
+import Hero from "./Hero";
+import { Icon } from "./Icons";
 import { useLanguage } from "./LanguageProvider";
-import { WA, ui } from "./translations";
-
-const AREAS = [
-  "Soluções Digitais",
-  "Sistemas de Segurança Electrónica",
-  "Sistemas de Energia Solar",
-  "Outro",
-];
 
 export default function Contact() {
   const { lang, t } = useLanguage();
-  const [msg, setMsg] = useState<{ text: string; color: string }>({ text: "", color: "" });
+  const [msg, setMsg] = useState<{ text: string; color: string }>({
+    text: "",
+    color: "",
+  });
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = e.currentTarget;
-    const data = new FormData(f);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get("n") ?? "").trim();
     const email = String(data.get("e") ?? "").trim();
     const phone = String(data.get("p") ?? "").trim();
@@ -33,13 +30,12 @@ export default function Contact() {
     }
 
     const en = lang === "en";
-    const s = t(servicePt);
     const text =
       (en ? "Hello UmZero! My name is " : "Olá UmZero! O meu nome é ") +
       name +
       ".\n" +
       (en ? "Service: " : "Serviço: ") +
-      s +
+      t(servicePt) +
       "\n" +
       (en ? "Phone: " : "Contacto: ") +
       phone +
@@ -48,48 +44,31 @@ export default function Contact() {
       "\n" +
       (en ? "Message: " : "Mensagem: ") +
       message;
+
     window.open(
       "https://wa.me/" + WA + "?text=" + encodeURIComponent(text),
       "_blank",
       "noopener",
     );
     setMsg({ text: ui[lang].ok(name), color: "#087BCB" });
-    f.reset();
+    form.reset();
   }
 
   return (
     <section id="contactos">
-      <div className="heroBg relative overflow-hidden">
-        <div className="hero-img" aria-hidden="true">
-          <Image
-            src="/images/solar-hero.jpg"
-            alt=""
-            fill
-            preload
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-5 py-14 md:py-20">
-          <p className="text-sm font-medium text-tech flex items-center gap-3">
-            <span className="w-10 h-px bg-tech"></span>
-            {t("Contactos")}
-          </p>
-          <h1 className="mt-4 text-3xl md:text-5xl leading-tight max-w-2xl">
-            {t("Tem um projecto em mente?")}
-          </h1>
-          <p className="mt-4 t2 max-w-lg">
-            {t(
-              "Fale connosco. Estamos prontos para ajudar a transformar as suas ideias em soluções.",
-            )}
-          </p>
-        </div>
-      </div>
+      <Hero
+        image="/images/solar-hero.jpg"
+        eyebrow={t("Contactos")}
+        title={t("Tem um projecto em mente?")}
+        text={t(
+          "Fale connosco. Estamos prontos para ajudar a transformar as suas ideias em soluções.",
+        )}
+      />
+
       <div className="max-w-7xl mx-auto px-5 py-14 grid md:grid-cols-5 gap-8">
-        <Reveal className="md:col-span-3 h-full">
         <form
           id="cf"
-          className="h-full bg-card border bd rounded-2xl p-6 space-y-4"
+          className="md:col-span-3 h-full bg-card border bd rounded-2xl p-6 space-y-4"
           noValidate
           onSubmit={onSubmit}
         >
@@ -120,7 +99,7 @@ export default function Contact() {
           <label className="text-sm block">
             {t("Área de interesse")}
             <select name="s" className="mt-1 w-full rounded-lg px-3 py-2.5">
-              {AREAS.map((area) => (
+              {CONTACT_AREAS.map((area) => (
                 <option key={area} value={area}>
                   {t(area)}
                 </option>
@@ -137,39 +116,33 @@ export default function Contact() {
             ></textarea>
           </label>
           <button type="submit" className="btn btn-p">
-            {t("Enviar pelo WhatsApp")}{" "}
-            <svg className="w-4 h-4">
-              <use href="#i-arr" />
-            </svg>
+            {t("Enviar pelo WhatsApp")} <Icon id="i-arr" className="w-4 h-4" />
           </button>
-          <p className="text-sm" role="status" aria-live="polite" style={{ color: msg.color }}>
+          <p
+            className="text-sm"
+            role="status"
+            aria-live="polite"
+            style={{ color: msg.color }}
+          >
             {msg.text}
           </p>
         </form>
-        </Reveal>
-        <Reveal className="md:col-span-2 self-start" delay={120}>
-        <aside className="bg-alt rounded-2xl p-6 space-y-5">
+
+        <aside className="md:col-span-2 bg-alt rounded-2xl p-6 space-y-5 self-start">
           <h2 className="text-lg">{t("Informações de contacto")}</h2>
           <p className="flex gap-3 text-sm">
-            <svg className="w-5 h-5 text-tech shrink-0">
-              <use href="#i-mail" />
-            </svg>
+            <Icon id="i-mail" className="w-5 h-5 text-tech shrink-0" />
             info@umzero.co.mz
           </p>
           <p className="flex gap-3 text-sm">
-            <svg className="w-5 h-5 text-tech shrink-0">
-              <use href="#i-tel" />
-            </svg>
+            <Icon id="i-tel" className="w-5 h-5 text-tech shrink-0" />
             +258 84 123 4567
           </p>
           <p className="flex gap-3 text-sm">
-            <svg className="w-5 h-5 text-tech shrink-0">
-              <use href="#i-pin" />
-            </svg>
+            <Icon id="i-pin" className="w-5 h-5 text-tech shrink-0" />
             {t("Maputo, Moçambique")}
           </p>
         </aside>
-        </Reveal>
       </div>
     </section>
   );

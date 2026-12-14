@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
-import Icons from "./components/Icons";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import { LanguageProvider } from "./components/LanguageProvider";
+import Icons from "@/components/Icons";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { LanguageProvider } from "@/components/LanguageProvider";
 
 const inter = Inter({
   subsets: ["latin"],

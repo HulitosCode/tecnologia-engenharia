@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import ServiceDetail from "../../components/ServiceDetail";
-import { serviceDetails } from "../../components/serviceDetails";
+import ServiceDetail from "@/components/services/ServiceDetail";
+import { serviceDetails } from "@/content/serviceDetails";
 
 export const metadata: Metadata = {
   title: "Sistemas de Energia Solar | UmZero",
-  description: serviceDetails.solar.p.pt,
+  description: serviceDetails.solar.intro.pt,
 };
 
 export default function SolarPage() {
